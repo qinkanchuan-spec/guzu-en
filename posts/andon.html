@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andon Done Right: One Button, One Screen, 82 Logged Calls — Guzu Smart Manufacturing</title>
+<meta name="description" content="How a real cabinet factory turned stoppages into data: a 24V button, a tower light, and a complete andon event log. Built by AI, running in daily production.">
+<link rel="canonical" href="https://en.ai.zephastra.com/posts/andon.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}a{color:#b3541e}.meta{color:#777;font-size:.9rem}</style>
+</head>
+<body>
+<p><a href="/">← Guzu Smart Manufacturing</a></p>
+<h1>Andon done right: one button, one screen, 82 logged calls</h1>
+<p class="meta">From a real cabinet factory line · <a href="https://youtube.com/shorts/ybV4aglM3y4">▶ watch the Shorts</a> · Part of the Guzu Smart Manufacturing series</p>
+<p>Most factories have andon. Few have andon <em>data</em>. The difference is what happens after the light turns on.</p>
+<p>In the line we run software for, each workstation has a 24V button and a tower light. Press it and three things happen at once: the light turns the station's state visible across the hall, the event lands in the database with a timestamp, and the right people get notified. Press again or acknowledge at the terminal, and the ack is logged too. Close it out, and the repair note joins the same record.</p>
+<p>One day on this line: <strong>82 logged calls</strong>. Not 82 anecdotes — 82 rows: trigger time, ack time, close time, station, category. That day's data answered questions managers used to argue about: which stations stall most, how long response actually takes, whether the morning shift differs from the afternoon.</p>
+<h2>Why the config matters more than the button</h2>
+<p>Andon fails when escalation is vague. Who gets told? After how many minutes? Our rule set is explicit per severity: equipment-down escalates in 5 minutes to supervisor and maintenance; material-missing in 10 to supervisor and warehouse. The rules live in configuration, not in someone's memory.</p>
+<h2>Built by AI, proven on the floor</h2>
+<p>This module — button wiring to escalation rules to reporting — was written with AI coding pipelines and tested against real machines, not slideware. It is part of a 430,000-line system in daily production since 2022.</p>
+<p>Want the logic in your own shop? We open-sourced a standalone config generator: <a href="https://github.com/qinkanchuan-spec/guzu-andon-config">guzu-andon-config on GitHub</a> — define stations, alarms and escalation in YAML, get a working local alert board.</p>
+<p>▶ <a href="https://youtube.com/shorts/ybV4aglM3y4">Watch the real line (1:43)</a> · Full series & contact: <a href="https://ai.zephastra.com/en/">ai.zephastra.com/en</a></p>
+</body>
+</html>
