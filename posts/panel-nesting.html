@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Excel to Automatic Cut Plans: Panel Nesting for Cabinet Shops — Guzu</title>
+<meta name="description" content="Most cabinet shops still nest panels by hand or in spreadsheets. What changes when the cut plan comes straight from the order: fewer mistakes, less waste, and a cut list nobody has to retype.">
+<link rel="canonical" href="https://en.ai.zephastra.com/posts/panel-nesting.html">
+<meta property="og:title" content="From Excel to Automatic Cut Plans: Panel Nesting for Cabinet Shops">
+<meta property="og:description" content="What changes when the cut plan comes straight from the order.">
+<meta property="og:url" content="https://en.ai.zephastra.com/posts/panel-nesting.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}a{color:#b3541e}.meta{color:#777;font-size:.9rem}</style>
+</head>
+<body>
+<p><a href="/">← Guzu Smart Manufacturing</a></p>
+<h1>From Excel to automatic cut plans: panel nesting for cabinet shops</h1>
+<p class="meta">Part of the Guzu Smart Manufacturing series · <a href="https://youtube.com/shorts/jCHqC9C8614">related: change the size, not the whole order (Shorts)</a></p>
+<p>Ask a small cabinet shop how they build a cut plan and the answer is usually one of three: a veteran with a saw and thirty years of judgment, a spreadsheet that two people maintain, or nesting software that costs more per year than a saw blade budget and still needs the order retyped into it.</p>
+<p>All three work. All three share the same weakness: <strong>the cut plan is disconnected from the order</strong>. Someone reads a drawing, counts panels, does the math on yield, and types results somewhere else. Every translation is a chance for a 600 to become a 900 — and a wrong cut is not a data problem, it is a sheet of veneer in the bin.</p>
+<h2>What "connected" looks like</h2>
+<p>In the system we run for a curved-panel furniture line, the cut plan is not a document. It is a <em>view</em> of the order: panel dimensions, material, grain direction, and quantity come straight from the order entry; the nesting algorithm packs them onto standard sheets; the result lands on the saw station as a task with a barcode.</p>
+<p>When the customer changes a wardrobe from 2,000 to 2,050 mm, nobody re-nests anything by hand. The plan regenerates, the yield shifts, and the saw operator sees the new task before the office has finished replying to the customer. The same change used to cost an afternoon of phone calls and one re-cut sheet.</p>
+<h2>The numbers we actually watch</h2>
+<p>Yield percentage matters, but two quieter numbers matter more: <strong>retype errors per week</strong> (should be zero, because there is no retyping) and <strong>time from order change to updated cut list</strong> (minutes, not days). Shops that track these two usually stop arguing about nesting algorithms entirely.</p>
+<h2>Built by AI, running since 2022</h2>
+<p>This module is part of a 430,000-line ERP/MES written with AI coding pipelines and running in daily production on a real factory floor. We show the real system, not slideware — see the videos on our <a href="https://www.youtube.com/@GuzuSmartMfg">YouTube channel</a>.</p>
+<p>If you are evaluating nesting tools for a cabinet shop, the checklist that matters: does a new order create a cut plan without retyping? does a change propagate automatically? can the saw station see it without a printout? If the answer to any of those is no, the software is just a spreadsheet with extra steps.</p>
+<p>Full series & contact: <a href="https://ai.zephastra.com/en/">ai.zephastra.com/en</a></p>
+</body>
+</html>
