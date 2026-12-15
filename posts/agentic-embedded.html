@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents Are Learning to Program Hardware, Not Just Screens — Guzu</title>
+<meta name="description" content="TI's CCStudio update puts SDKs, pin configurations, compilers, flashing and debugging inside an agentic AI workflow. The useful lesson is not better chat. It is better hardware context.">
+<link rel="canonical" href="https://en.ai.zephastra.com/posts/agentic-embedded.html">
+<meta property="og:title" content="AI Agents Are Learning to Program Hardware, Not Just Screens">
+<meta property="og:description" content="The real shift is not another coding assistant. It is an agent loop that can reach the chip.">
+<meta property="og:url" content="https://en.ai.zephastra.com/posts/agentic-embedded.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}a{color:#b3541e}.meta{color:#777;font-size:.9rem}.sources{font-size:.92rem;border-top:1px solid #ddd;margin-top:32px;padding-top:16px}</style>
+</head>
+<body>
+<p><a href="/">← Guzu Smart Manufacturing</a></p>
+<h1>AI agents are learning to program hardware, not just screens</h1>
+<p class="meta">Guzu field notes · 15 December 2026 · Related: <a href="https://www.youtube.com/@GuzuSmartMfg">our AI-built hardware and software videos</a></p>
+
+<p>A program can compile and still do nothing useful on a board. The clock is wrong. Two peripherals share a pin. The interrupt arrives before the buffer is ready. The firmware is syntactically correct and physically useless.</p>
+
+<p>That gap is why embedded development has been harder to automate than web software. A coding model can produce C code all day. Without the chip manual, the SDK, the board schematic and a debugger, it is guessing in a very confident voice.</p>
+
+<p>A report published by <em>L'Embarqué</em> on 14 December caught my attention because it describes the opposite approach. Texas Instruments is expanding agentic AI inside its CCStudio ecosystem. Instead of giving the model a chat window and wishing it luck, TI is giving it hardware-specific context and the tools used to move firmware onto a real device.</p>
+
+<h2>The important part is not “AI writes code”</h2>
+
+<p>TI's original announcement is dated 11 November 2026. It says CCStudio uses Model Context Protocol servers to inject device knowledge into the workflow: SDKs, pin configurations and peripheral data. The IDE also exposes core functions so an agent can generate code, configure peripherals, build an application, flash it and debug it.</p>
+
+<p>Read that list again. The last three steps matter as much as the first.</p>
+
+<p>Building proves the source fits the toolchain. Flashing proves the binary reaches the device. Debugging is where the software meets clocks, registers, timing and the physical world. An agent that can only stop at “here is the code” has automated the easy part of the job.</p>
+
+<p>TI says the approach supports general and real-time MCUs, wireless devices and radar SoCs. It also claims that some complex design work can shrink from months to days. That is a vendor claim, not an independent benchmark. We should treat it as a direction, then measure our own migration time, debug cycles and field failures.</p>
+
+<h2>Hardware context has to become executable</h2>
+
+<p>A PDF manual is not enough. Neither is a folder of SDK examples that nobody has indexed.</p>
+
+<p>Useful hardware context is structured. It answers questions like: which peripheral owns this pin, which clock source feeds this timer, which register must be written before the interrupt is enabled, and which board revision changed the pull-up resistor. If the agent has to rediscover those answers on every run, the system is not agentic. It is an expensive search engine with a terminal.</p>
+
+<p>The same applies to tools. “Run the compiler” is weak. “Build this exact target with this SDK, reject an unexpected warning, and stop before flashing unless the board serial number matches” is a real workflow. The tool boundary is where an AI system becomes an engineering system.</p>
+
+<h2>The loop needs a place to fail safely</h2>
+
+<p>We would not give a new engineer unsupervised access to a production line on day one. An agent deserves the same caution.</p>
+
+<p>Our rule is simple: the agent can read, plan, generate and build freely inside a sandbox. Flashing, motion, relay switching and writes to live equipment require an explicit target and a verified test context. Every run keeps its logs. Every hardware change has a rollback. If the observed behaviour does not match the expected trace, the agent stops instead of improvising on the machine.</p>
+
+<p>This is not a brake on autonomy. It is what makes autonomy usable. A robot that can recover from a failed build is helpful. A robot that keeps trying random fixes on a live controller is a liability.</p>
+
+<h2>What this means for “AI-built hardware and software”</h2>
+
+<p>We build hardware and software with AI. That does not mean asking a model to design a circuit and printing the result. It means building a loop where the model can inspect requirements, propose an architecture, generate code, call simulation and build tools, review failures, and revise the design while a human controls the risk.</p>
+
+<p>The TI news is a useful marker because the industry is moving from assistance to workflow. The valuable asset is no longer a clever prompt. It is the combination of domain knowledge, callable tools, tests and safe execution.</p>
+
+<p>If you are evaluating an agentic tool for embedded work, ask four questions:</p>
+
+<ul>
+<li>Can it read the exact SDK, schematic and errata for this board?</li>
+<li>Can it build and inspect the result without a human retyping commands?</li>
+<li>Can it reach the device through a controlled, logged tool boundary?</li>
+<li>Can it stop, explain the failure and roll back when reality disagrees?</li>
+</ul>
+
+<p>If the answer is no, you have a chatbot with a hardware diagram. If the answer is yes, you have started building the way we build: AI doing the work, engineers keeping control of the consequences.</p>
+
+<p>More field notes: <a href="https://ai.zephastra.com/en/">ai.zephastra.com/en</a></p>
+
+<div class="sources">
+<p><strong>Sources</strong></p>
+<p><a href="https://lembarque.com/article/texas-instrument-veut-redefinir-le-developpement-embarque-en-instillant-de-lia-agentique-dans-son-ide">L'Embarqué — Texas Instrument veut redéfinir le développement embarqué en instillant de l'IA agentique dans son IDE</a> (14 December 2026)</p>
+<p><a href="https://www.ti.com/zh-tw/about-ti/newsroom/news-releases/2026/ti-redefines-embedded-development-with-agentic-ai-in-its-ccstudio-ecosystem-empowering-engineers-to-accelerate-innovation#1">Texas Instruments — TI redefines embedded development with agentic AI in its CCStudio ecosystem</a> (11 November 2026)</p>
+</div>
+</body>
+</html>
