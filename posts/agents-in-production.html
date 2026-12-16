@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents in Production: What Actually Works Beyond the Demo — Guzu</title>
+<meta name="description" content="Benchmarks look near-human while production runs scripted workflows with a human gate before step ten. What December 2026 research says actually works when agents go live.">
+<link rel="canonical" href="https://en.ai.zephastra.com/posts/agents-in-production.html">
+<meta property="og:title" content="AI Agents in Production: What Actually Works Beyond the Demo">
+<meta property="og:description" content="Errors compound, humans stay in the loop by step ten, and 57% of teams evaluate by manual sampling. The working pattern is duller than the demo.">
+<meta property="og:url" content="https://en.ai.zephastra.com/posts/agents-in-production.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}a{color:#b3541e}.meta{color:#777;font-size:.9rem}.sources{font-size:.92rem;border-top:1px solid #ddd;margin-top:32px;padding-top:16px}</style>
+</head>
+<body>
+<p><a href="/">← Guzu Smart Manufacturing</a></p>
+<h1>AI agents in production: what actually works beyond the demo</h1>
+<p class="meta">Guzu field notes · 16 December 2026 · Related: <a href="https://youtube.com/shorts/CnIcZubTdIA">▶ AI Can Now Write Firmware, Flash Chips, and Debug Hardware</a> · <a href="https://ai.zephastra.com/en/posts/guzu-agentic-embedded.html">official video page</a></p>
+
+<p>The demo solves the task in front of it. Production has to keep solving tasks after the applause, on data nobody curated, with money and machines on the line. Three research releases this month put numbers on that gap, and the numbers are more useful than another keynote.</p>
+
+<p>Start with the gap itself. A structured review published on Zenodo in August 2026 tracked reported scores on SWE-bench Verified rising from roughly one fifth to four fifths of tasks solved in under a year. Impressive. The same review then collected results from live interfaces and extended horizons: that same class of systems completes between 7 and 50 percent of tasks there. On long-horizon analysis, accuracy falls by close to 47 points between early and late turns. The authors' explanation is refreshingly boring: errors compound. A one-parameter model of compounding reproduces the collapse. Nothing exotic is going on. Step nine inherits step eight's mistakes.</p>
+
+<p>Now look at what companies actually run. A deployment taxonomy by Rudrendu Kumar Paul and Sourav Nandy of Boston University and UT Austin, presented at NeurIPS 2026's Meta-Agents workshop and posted to arXiv on 10 December, sorts enterprise systems into six patterns, from plain chatbot to autonomous agent. Its evidence review lands on an awkward pair of facts. Gartner expects 40 percent of enterprise applications to embed task-specific agents by the end of 2026, up from under 5 percent. Menlo Ventures counts only 16 percent of deployments as true agents. The large majority of production systems, the paper says, follow a predetermined sequence of steps or simple routing logic built around a single model call.</p>
+
+<p>The industry has quietly agreed on where the line sits. A study the paper cites (Pan et al., 2025) found that over two thirds of production agents hand control back to a person before reaching a tenth step. That is not timidity. It is the cheapest place to stop compounding errors.</p>
+
+<p>Developers see the same wall from the build side. In November 2026, Alibaba Cloud ran a survey of 256 agent developers at its Hangzhou open-source salon, with reference groups in Shanghai, Guangzhou and Shenzhen. 57.8 percent of teams had entered development; 32.4 percent had something live and iterating. When asked how they evaluate quality, 57.0 percent said manual sampling of real runs. Online A/B tests: 19.9 percent. Offline datasets: 19.5 percent. Trace-based automatic evaluation: 5.9 percent. Public benchmarks: 4.7 percent. The evidence people trust is their own transcripts, not a leaderboard.</p>
+
+<p>Their tooling wishes point the same way. 63.3 percent want model routing with automatic fallback, so a flaky call degrades instead of dying. 54.3 percent want tracing, to know which task burned the tokens. On the build side, Codex leads usage at 41.0 percent, AgentScope follows at 30.5 percent, LangChain/LangGraph at 26.2 percent, and Claude Code at 23.4 percent.</p>
+
+<p>One more number, for anyone tempted to skip straight to the fancy pattern. Liu (2026), also cited in the arXiv paper, reviewed 42,000 commits across eight multi-agent frameworks and found that agent-coordination issues make up about 10 percent of all reported problems. Multi-agent is not a failed idea. But it is the pattern where the new bugs live, and the taxonomy rates its governance overhead as high for a reason.</p>
+
+<p>Put the numbers together and the picture of what works is almost dull. Narrow workflow agents beat autonomous fleets. One well-bounded loop with structured tools beats five agents negotiating with each other. Every step logs. Every risky action has a human gate and a rollback. Routing has a fallback. Evaluation runs on your own tasks, sampled by humans who actually read the transcripts. The boring pattern is the one carrying production traffic right now.</p>
+
+<p>This matches how we work. We build hardware and software with AI: a 430,000-line ERP/MES written by AI coding pipelines under human gates, in daily production since 2022; a website assistant that runs as a workflow agent with quotas, refusals and logs instead of free rein. Our agents follow the loop the surveys describe. Plan, act on a narrow tool, log, hand back.</p>
+
+<p>If you are buying or building an agent system this quarter, four questions cut through the demo:</p>
+
+<ul>
+<li>At which step does it hand control back to a person? If the answer is "never", walk away.</li>
+<li>What does its evaluation run on — your tasks, or a public leaderboard?</li>
+<li>When step nine fails, what happens to step ten's output — is there a rollback?</li>
+<li>Can you trace which call spent the money?</li>
+</ul>
+
+<p>Agents are real. The working ones look less like movie robots and more like a disciplined junior engineer: fast, logged, and stopped before the tenth mistake. That is what we build with.</p>
+
+<p>More field notes: <a href="https://ai.zephastra.com/en/">ai.zephastra.com/en</a></p>
+
+<div class="sources">
+<p><strong>Sources</strong></p>
+<p><a href="https://arxiv.org/html/2612.17804">arXiv — From Chatbot to Agent Fleet: A Deployment Pattern Taxonomy for Enterprise LLM Systems</a> (10 December 2026)</p>
+<p><a href="https://neurips.cc/media/neurips-2026/Slides/169888.pdf">NeurIPS 2026 Meta-Agents Workshop — From Chatbot to Agent Fleet (Paul &amp; Nandy, Boston University / UT Austin)</a></p>
+<p><a href="https://zenodo.org/records/21809562">Zenodo — Agentic AI Between Capability and Reliability: A Structured Review</a> (August 2026)</p>
+<p><a href="https://aliyun.github.io/ai-agent-handbook/survey.html">Alibaba Cloud AI Agent Handbook — AI Agent Developer Survey, November 2026 (256 responses)</a></p>
+</div>
+</body>
+</html>
