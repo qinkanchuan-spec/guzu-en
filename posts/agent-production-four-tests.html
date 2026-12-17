@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI Agent in Production Must Pass Four Tests — Guzu</title>
+<meta name="description" content="A demo proves an agent can work once. Production requires reliable execution, observable traces, human intervention, and a learning loop.">
+<link rel="canonical" href="https://en.ai.zephastra.com/posts/agent-production-four-tests.html">
+<meta property="og:title" content="An AI Agent in Production Must Pass Four Tests">
+<meta property="og:description" content="Run, trace, stop, learn: four practical tests for agents that leave the demo and enter real operations.">
+<meta property="og:url" content="https://en.ai.zephastra.com/posts/agent-production-four-tests.html">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#1a1a1a}a{color:#b3541e}.meta{color:#777;font-size:.9rem}.sources{font-size:.92rem;border-top:1px solid #ddd;margin-top:32px;padding-top:16px}</style>
+</head>
+<body>
+<p><a href="/">← Guzu Smart Manufacturing</a></p>
+<h1>An AI agent in production must pass four tests</h1>
+<p class="meta">Guzu field notes · 17 December 2026 · Watch: <a href="https://youtube.com/shorts/feEWUNhjwFY">AI Agents in Production: Four Tests Beyond the Demo</a> · <a href="https://ai.zephastra.com/en/posts/guzu-agent-production.html">official video page</a></p>
+
+<p>An agent can look brilliant in a demo and still be unsafe to use on a real shift. The model answers the question. The product around it has to handle missing documents, changed orders, tool timeouts, bad parameters and the moment when a person needs to take over.</p>
+
+<p>Two recent references help turn that problem into a checklist. Anthropic studied how people actually grant autonomy to agents. OpenAI's practical guide describes when an agent should stop and return control to a human. Together they point to four tests: run, trace, stop and learn.</p>
+
+<h2>What the autonomy research actually says</h2>
+
+<p>Anthropic's February 2026 study, <em>Measuring AI agent autonomy in practice</em>, analyzed millions of human-agent interactions across Claude Code and its public API. The findings are more useful than a simple “agents are becoming autonomous” headline.</p>
+
+<p>Among new Claude Code users, roughly 20% of sessions used full auto-approve. Among more experienced users, that rose to over 40%. But experienced users also interrupted more often. They were not stepping back from oversight. They were changing its shape: let the agent work, then intervene when it matters.</p>
+
+<p>The same study found that the longest-running Claude Code turns nearly doubled in three months, from under 25 minutes to over 45 minutes at the 99.9th percentile. On the most complex tasks, Claude Code stopped to ask for clarification more than twice as often as humans interrupted it.</p>
+
+<p>Those numbers do not prove that every agent is ready for every factory process. Anthropic is explicit about the limits of its data. Claude Code is one product, public API calls are often observed in isolation, and the study covers a short period in a fast-moving field. The practical lesson is narrower: oversight does not have to mean approving every action. It means being able to see and intervene at the right moment.</p>
+
+<h2>Test 1: can it run when the day goes wrong?</h2>
+
+<p>A demo usually has clean inputs. Production does not.</p>
+
+<p>Change the order after the agent has read it. Remove one document. Make a tool time out. Give it two records that almost match. A reliable agent needs a defined path for each case: retry, ask, use an approved fallback, or stop.</p>
+
+<p>OpenAI's guide recommends starting with a narrow scope and expanding only after the system proves itself. That matters because “it worked once” and “it can run this process” are different claims. The second claim needs repeated success under realistic variation.</p>
+
+<p>For a factory workflow, the test is not whether the agent can explain the procedure. It is whether it can finish the task when the procedure meets an exception.</p>
+
+<h2>Test 2: can you replay what it did?</h2>
+
+<p>A log that says “completed” is not enough.</p>
+
+<p>When an agent changes a work order, you need to know which tool it called, which document it read, where the arguments came from, what the tool returned and when each step happened. Without that trace, a person cannot judge the result or repair the process.</p>
+
+<p>This is the difference between a chatbot and an engineering system. The output matters, but so does the path. A good trace lets a reviewer answer four questions quickly: what happened, why it happened, what changed, and whether the change was allowed.</p>
+
+<p>If the answer requires asking the model to reconstruct its own memory, the system is not observable enough.</p>
+
+<h2>Test 3: can it stop before a costly action?</h2>
+
+<p>OpenAI's guide names two clear triggers for human intervention. The first is exceeding a failure threshold: too many retries or too many actions without progress. The second is a high-risk action: something sensitive, irreversible or consequential.</p>
+
+<p>Refunds, deleting records, changing production parameters and sending irreversible instructions belong in the second group. A stuck loop belongs in the first.</p>
+
+<p>The important design choice is to escalate before the action, not after. The handoff should include the proposed action, its parameters, the evidence behind it and the reason the agent stopped. “Please review” is not a handoff. “This refund is proposed because these three records match; the amount exceeds the approved limit” is.</p>
+
+<h2>Test 4: does the system learn from operations?</h2>
+
+<p>Human takeover should not disappear into a log. It is production evidence.</p>
+
+<p>One wrong decision becomes a regression test. One rejected tool argument becomes a validation rule. One repeated safe approval becomes a candidate for an allow rule, after a person confirms it. Otherwise every shift teaches the same lesson again.</p>
+
+<p>This is where an agent system becomes cheaper and safer to operate. The goal is not to remove people. It is to convert their judgment into guardrails, tests and better tools.</p>
+
+<h2>AI advises; people decide</h2>
+
+<p>We build hardware and software with AI, but we do not treat autonomy as a substitute for accountability. Agents can retrieve knowledge, call tools and repeat execution. People set the boundaries, inspect the evidence and accept the result.</p>
+
+<p>A panel needs the right path through the machine. An agent needs the same thing: a defined route, visible checks, a stop condition and a way to learn from every run.</p>
+
+<p>More field notes: <a href="https://ai.zephastra.com/en/">ai.zephastra.com/en</a></p>
+
+<div class="sources">
+<p><strong>Sources</strong></p>
+<p><a href="https://www.anthropic.com/research/measuring-agent-autonomy">Anthropic — Measuring AI agent autonomy in practice</a> (February 2026)</p>
+<p><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI — A practical guide to building agents</a> (PDF)</p>
+</div>
+</body>
+</html>
